@@ -1,0 +1,27 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>Library - Book List</title>
+  <link rel="stylesheet" href="{% static 'general/style.css' %}">
+</head>
+<body>
+  <div class="container">
+    <h1>📚 Library Book List</h1>
+    <div class="book-grid">
+      {% for book in books %}
+      <div class="book-card">
+        <h3>{{ book.title }}</h3>
+        <p><strong>Author:</strong> {{ book.author }}</p>
+        <p><strong>Published:</strong> {{ book.pub_date }}</p>
+        <p><strong>Price:</strong> ₦{{ book.price }}</p>
+        <a class="button" href="{% url 'book-detail' book.pk %}">View Details</a>
+      </div>
+      {% empty %}
+      <p>No books yet.</p>
+      {% endfor %}
+    </div>
+  </div>
+</body>
+</html>
